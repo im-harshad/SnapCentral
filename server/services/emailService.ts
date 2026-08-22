@@ -8,16 +8,22 @@ let transporter: nodemailer.Transporter | null = null;
 const getTransporter = () => {
   if (transporter) return transporter;
 
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASSWORD;
+  const user = process.env.GMAIL_USER ? process.env.GMAIL_USER.trim() : '';
+  const pass = process.env.GMAIL_APP_PASSWORD ? process.env.GMAIL_APP_PASSWORD.trim() : '';
 
   if (user && pass) {
+    console.log(`[Email Transporter] Initializing Gmail SMTP Transporter for ${user}`);
     transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
       auth: { user, pass },
+      tls: {
+        rejectUnauthorized: false,
+      },
     });
   } else {
-    // In dev / test mode without SMTP credentials, use a mock logger
+    console.warn('[Email Transporter Warning] GMAIL_USER or GMAIL_APP_PASSWORD not set. Using stream transport.');
     transporter = nodemailer.createTransport({
       streamTransport: true,
       newline: 'unix',
