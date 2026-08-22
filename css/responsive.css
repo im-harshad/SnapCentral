@@ -1,0 +1,107 @@
+/* ============================================================
+   SNAPCENTRAL — RESPONSIVE & ADAPTIVE LAYOUTS
+   Theme: Elegant Dark
+   ============================================================ */
+
+/* Large Desktop (>= 1400px) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+}
+
+/* Tablets and Desktops (<= 991px) */
+@media (max-width: 991.98px) {
+  .hero-title {
+    font-size: 2.75rem;
+  }
+  .navbar-collapse {
+    background: #0A0A0C;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+  }
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    z-index: 1050;
+    transition: left 0.35s ease;
+  }
+  .admin-sidebar.show {
+    left: 0;
+  }
+  .admin-content-wrap {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Mobile Devices (<= 767px) */
+@media (max-width: 767.98px) {
+  body {
+    font-size: 14px;
+  }
+  .hero-section {
+    min-height: 90vh;
+    padding-top: 80px;
+  }
+  .hero-content {
+    padding: 80px 15px 40px;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+  .section-title {
+    font-size: 1.85rem;
+  }
+  .custom-quote-banner {
+    padding: 40px 20px;
+  }
+  .btn-snap-primary, .btn-snap-outline {
+    width: 100%;
+    padding: 12px 20px;
+  }
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .table-responsive-snap {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portfolio-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(9, 9, 11, 0.92) 90%);
+  }
+  .portfolio-item-title {
+    transform: translateY(0);
+    font-size: 1.1rem;
+  }
+  .viewfinder-box::before, .viewfinder-box::after,
+  .viewfinder-box .corner-bl, .viewfinder-box .corner-br {
+    display: none; /* Hide small viewfinder decors on mobile to prevent clutter */
+  }
+}
+
+/* Small Phones (320px - 390px) */
+@media (max-width: 390px) {
+  .hero-title {
+    font-size: 1.85rem;
+  }
+  .navbar-brand-text {
+    font-size: 1.25rem;
+  }
+  .booking-id-val {
+    font-size: 20px !important;
+  }
+}

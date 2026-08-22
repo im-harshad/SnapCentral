@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapCentral — Cinematic Photography Studio & Visual Storytelling</title>
+  <meta name="description" content="SnapCentral delivers editorial luxury photography for weddings, fashion, corporate, portraits, and events.">
+  <meta property="og:title" content="SnapCentral — Cinematic Photography Studio">
+  <meta property="og:description" content="Crafting timeless, cinematic photographic narratives with uncompromising artistic direction.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Bootstrap Icons CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Camera Aperture / Shutter Intro (600ms - 900ms) -->
+  <div id="cameraShutterIntro" class="camera-shutter-intro">
+    <div class="shutter-lens-ring">
+      <div class="shutter-blade"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-snapcentral fixed-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-text cms-brand-text" href="/">
+        SNAP<span>CENTRAL</span>
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-warning"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link nav-link-snap active" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/gallery">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/booking-status">Track Booking</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a href="/booking" class="btn-snap-primary py-2 px-3 text-nowrap">
+              <i class="bi bi-calendar-event"></i> Book A Shoot
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: HERO SECTION -->
+  <header class="hero-section" id="hero">
+    <img id="heroBgMedia" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=2000&q=85" alt="Cinematic Photography Studio" class="hero-bg-media">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tagline">Cinematic Visual Storytelling</div>
+      <h1 id="heroTitle" class="hero-title">Where Light Meets Emotion</h1>
+      <p id="heroSubtitle" class="hero-subtitle">Cinematic visual storytelling, timeless editorial portraits, and high-impact photography crafted with meticulous artistic direction.</p>
+      <div class="hero-cta-group d-flex justify-content-center gap-3">
+        <a id="heroPrimaryCta" href="/gallery" class="btn-snap-primary">Explore Portfolio</a>
+        <a id="heroSecondaryCta" href="/booking" class="btn-snap-outline">Book A Session</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 2: 35MM FILMSTRIP REEL & EDITORIAL EXCELLENCE -->
+  <section class="filmstrip-section py-5" id="craft-excellence">
+    <div class="container py-3">
+      <!-- Section Header -->
+      <div class="text-center mb-4">
+        <span class="section-tag"><i class="bi bi-award me-1"></i> Global Distinction & Editorial Legacy</span>
+        <h2 class="section-title fs-2 mt-1">Master Craft & Accolades</h2>
+        <p class="section-desc">Commissioned for prestigious runway showcases, high-profile nuptials, architectural landmarks, and commanding executive profiles.</p>
+      </div>
+
+      <!-- Interactive Lens Focal Selector Widget -->
+      <div class="text-center mb-5">
+        <div class="d-inline-block p-1 border border-secondary border-opacity-25 rounded-pill mb-3" style="background: #141417;">
+          <div class="lens-focal-bar" id="focalSelectorBar">
+            <button class="focal-btn active" data-focal="35mm" onclick="selectFocalLens('35mm')"><i class="bi bi-camera me-1"></i> 35mm F/1.4 Editorial</button>
+            <button class="focal-btn" data-focal="50mm" onclick="selectFocalLens('50mm')"><i class="bi bi-person me-1"></i> 50mm F/1.2 Portrait</button>
+            <button class="focal-btn" data-focal="85mm" onclick="selectFocalLens('85mm')"><i class="bi bi-heart me-1"></i> 85mm F/1.4 Wedding</button>
+            <button class="focal-btn" data-focal="24mm" onclick="selectFocalLens('24mm')"><i class="bi bi-building me-1"></i> 24mm F/2.8 Spatial</button>
+          </div>
+        </div>
+
+        <div class="focal-preview-box mx-auto" style="max-width: 720px;" id="focalPreviewBox">
+          <div class="d-flex align-items-center gap-3 text-start">
+            <div class="text-warning fs-3" id="focalIcon"><i class="bi bi-aspect-ratio"></i></div>
+            <div>
+              <div class="text-white fw-bold fs-6 font-display" id="focalTitle">35mm Prime — The Storyteller's Eye</div>
+              <p class="text-muted small mb-0" id="focalDesc">Wide environmental framing capturing subject and ambience in natural, cinema-like harmony.</p>
+            </div>
+          </div>
+          <span class="badge-gold text-nowrap" id="focalIsoTag">ISO 100 • 1/500s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 35mm Continuous Motion Filmstrip Marquee Tape -->
+    <div class="filmstrip-tape-wrapper">
+      <div class="filmstrip-sprockets sprockets-top"></div>
+      <div class="filmstrip-marquee-track" id="filmstripMarquee">
+        <!-- Frame 1 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 24A</span>
+          <div>
+            <div class="filmstrip-brand-title">VOGUE</div>
+            <div class="filmstrip-brand-role">Editorial & Runway Feature</div>
+          </div>
+        </div>
+        <!-- Frame 2 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 25A</span>
+          <div>
+            <div class="filmstrip-brand-title">HARPER'S BAZAAR</div>
+            <div class="filmstrip-brand-role">Fashion Cover Series</div>
+          </div>
+        </div>
+        <!-- Frame 3 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 26A</span>
+          <div>
+            <div class="filmstrip-brand-title">ARCHITECTURAL DIGEST</div>
+            <div class="filmstrip-brand-role">Modern Interior Retrospective</div>
+          </div>
+        </div>
+        <!-- Frame 4 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 27A</span>
+          <div>
+            <div class="filmstrip-brand-title">FORBES MEDIA</div>
+            <div class="filmstrip-brand-role">Executive Leadership Portfolio</div>
+          </div>
+        </div>
+        <!-- Frame 5 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 28A</span>
+          <div>
+            <div class="filmstrip-brand-title">GQ STYLE</div>
+            <div class="filmstrip-brand-role">Haute Horology & Visual Stills</div>
+          </div>
+        </div>
+        <!-- Frame 6 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 29A</span>
+          <div>
+            <div class="filmstrip-brand-title">CONDÉ NAST</div>
+            <div class="filmstrip-brand-role">Destination & Luxury Travel</div>
+          </div>
+        </div>
+        <!-- Frame 7 (Duplicated for seamless infinite loop) -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 30A</span>
+          <div>
+            <div class="filmstrip-brand-title">VOGUE</div>
+            <div class="filmstrip-brand-role">Editorial & Runway Feature</div>
+          </div>
+        </div>
+        <!-- Frame 8 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 31A</span>
+          <div>
+            <div class="filmstrip-brand-title">HARPER'S BAZAAR</div>
+            <div class="filmstrip-brand-role">Fashion Cover Series</div>
+          </div>
+        </div>
+        <!-- Frame 9 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 32A</span>
+          <div>
+            <div class="filmstrip-brand-title">ARCHITECTURAL DIGEST</div>
+            <div class="filmstrip-brand-role">Modern Interior Retrospective</div>
+          </div>
+        </div>
+        <!-- Frame 10 -->
+        <div class="filmstrip-frame-card">
+          <span class="filmstrip-frame-idx">▶ 33A</span>
+          <div>
+            <div class="filmstrip-brand-title">FORBES MEDIA</div>
+            <div class="filmstrip-brand-role">Executive Leadership Portfolio</div>
+          </div>
+        </div>
+      </div>
+      <div class="filmstrip-sprockets sprockets-bottom"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ABOUT SNAPCENTRAL -->
+  <section class="py-5" id="about" style="background-color: #0D0D10;">
+    <div class="container py-5">
+      <div class="row align-items-stretch g-5">
+        <div class="col-lg-6 d-flex">
+          <div class="viewfinder-box camera-focus-reveal w-100 h-100 position-relative rounded overflow-hidden d-flex">
+            <div class="corner-bl"></div>
+            <div class="corner-br"></div>
+            <img id="aboutImage" src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=85" alt="Photographer in Studio" class="w-100 h-100 rounded border border-secondary shadow-lg" style="object-fit: cover; min-height: 380px;">
+          </div>
+        </div>
+        <div class="col-lg-6 d-flex flex-column justify-content-between">
+          <div>
+            <span class="section-tag">About SnapCentral</span>
+            <h2 id="aboutHeading" class="section-title">Behind The Lens</h2>
+            <h4 id="aboutSubtitle" class="fs-5 text-warning mb-3">Crafting Visually Compelling Narratives</h4>
+            <p id="aboutIntro" class="text-white lead mb-3">Founded on the principle that every photograph should tell an unforgettable story, SnapCentral brings together cinematic lighting, artistic composition, and an intuitive eye for genuine human emotion.</p>
+            <p id="aboutDescription" class="text-muted mb-4">With over a decade of capturing high-profile weddings, runway fashion, architectural grandeur, and corporate leadership portraits, our studio delivers images that resonate deeply and endure through generations.</p>
+          </div>
+          
+          <div id="aboutStatsContainer" class="row py-3 border-top border-secondary border-opacity-25 mb-0">
+            <!-- Dynamically populated stats -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SERVICES -->
+  <section class="py-5" id="services" style="background-color: #09090B;">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <span class="section-tag">Our Craft</span>
+        <h2 class="section-title">Photography Services</h2>
+        <p class="section-desc">Tailored artistic direction, cinema prime optics, and master retouching for every occasion.</p>
+      </div>
+      <div id="servicesGrid" class="row">
+        <!-- Dynamically loaded from MongoDB -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PORTFOLIO PREVIEW -->
+  <section class="py-5" id="portfolio" style="background-color: #0D0D10;">
+    <div class="container py-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+        <div>
+          <span class="section-tag">Selected Works</span>
+          <h2 class="section-title mb-0">Featured Portfolio</h2>
+        </div>
+        <div class="mt-3 mt-md-0">
+          <a href="/gallery" class="btn-snap-outline">View Full Gallery <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+      <div id="portfolioPreviewGrid" class="row">
+        <!-- Dynamically loaded from MongoDB -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: HOW BOOKING WORKS -->
+  <section class="py-5" id="how-it-works" style="background-color: #09090B;">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <span class="section-tag">Seamless Process</span>
+        <h2 class="section-title">How Booking Works</h2>
+        <p class="section-desc">A seamless, four-step journey from concept to final gallery delivery.</p>
+      </div>
+      <div id="howItWorksContainer" class="row">
+        <!-- Dynamically loaded from MongoDB -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: CUSTOM QUOTE (NO PRICING) -->
+  <section class="py-5" id="quote" style="background-color: #0D0D10;">
+    <div class="container py-4">
+      <div class="custom-quote-banner text-center">
+        <span class="section-tag">Personalized Experience</span>
+        <h2 id="customQuoteHeading" class="section-title mb-3">Every Story Is Unique. So Is Your Quote.</h2>
+        <p id="customQuoteDesc" class="section-desc mb-4" style="max-width: 680px;">Tell us about your shoot and requirements. We'll discuss the details and prepare a personalized quote for you.</p>
+        <a id="customQuoteCta" href="/booking" class="btn-snap-primary py-3 px-4 fs-6">
+          <i class="bi bi-chat-square-quote"></i> Get Your Custom Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: TESTIMONIALS -->
+  <section class="py-5" id="testimonials" style="background-color: #09090B;">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <span class="section-tag">Client Words</span>
+        <h2 class="section-title">Testimonials & Reviews</h2>
+        <p class="section-desc">Hear what our distinguished clients, couples, and creative directors share about their experience.</p>
+      </div>
+      <div id="testimonialsGrid" class="row">
+        <!-- Dynamically loaded from MongoDB -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: WHY CHOOSE SNAPCENTRAL -->
+  <section class="py-5" id="why-choose" style="background-color: #0D0D10;">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <span class="section-tag">The SnapCentral Difference</span>
+        <h2 class="section-title">Why Choose SnapCentral</h2>
+        <p class="section-desc">Uncompromising standard of creative and technical excellence.</p>
+      </div>
+      <div id="whyChooseContainer" class="row">
+        <!-- Dynamically loaded from MongoDB -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: CONTACT / BOOKING CTA -->
+  <section class="py-5" id="contact-cta" style="background-color: #09090B;">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-tag">Let's Create Together</span>
+          <h2 class="section-title">Ready To Immortalize Your Next Moment?</h2>
+          <p class="text-muted lead mb-4">Whether reserving a high-profile destination wedding, corporate summit, or bespoke fashion campaign, our studio is ready to bring your vision to life.</p>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-geo-alt-fill text-warning fs-4"></i>
+              <span class="cms-address text-white">450 Studio Lane, Creative District, NY</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-envelope-fill text-warning fs-4"></i>
+              <a href="mailto:contact@snapcentral.com" class="cms-email text-white">contact@snapcentral.com</a>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-telephone-fill text-warning fs-4"></i>
+              <a href="tel:+15552345678" class="cms-phone text-white">+1 (555) 234-5678</a>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <a href="/booking" class="btn-snap-primary">Book A Shoot</a>
+            <a href="/contact" class="btn-snap-outline">Contact Studio</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="viewfinder-box camera-focus-reveal">
+            <div class="corner-bl"></div>
+            <div class="corner-br"></div>
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80" alt="Master Camera Gear" class="img-fluid rounded border border-secondary shadow-lg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: FOOTER -->
+  <footer class="py-5 border-top border-secondary border-opacity-25" style="background-color: #0A0A0C;">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand navbar-brand-text cms-brand-text d-inline-block mb-3" href="/">
+            SNAP<span>CENTRAL</span>
+          </a>
+          <p class="text-muted small mb-4" id="cmsFooterBio">A premier cinematic photography and visual storytelling studio dedicated to immortalizing extraordinary moments with timeless editorial elegance.</p>
+          <div class="d-flex gap-3 fs-5 text-warning cms-social-links" id="cmsFooterSocialLinks">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="text-warning"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="text-warning"><i class="bi bi-facebook"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="text-warning"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-warning"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h5 class="text-white fs-6 mb-3 text-uppercase tracking-wider">Quick Links</h5>
+          <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+            <li><a href="/" class="text-muted text-decoration-none">Home</a></li>
+            <li><a href="/gallery" class="text-muted text-decoration-none">Portfolio</a></li>
+            <li><a href="/#services" class="text-muted text-decoration-none">Services</a></li>
+            <li><a href="/#about" class="text-muted text-decoration-none">About Studio</a></li>
+            <li><a href="/#how-it-works" class="text-muted text-decoration-none">How It Works</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5 class="text-white fs-6 mb-3 text-uppercase tracking-wider">Client Care</h5>
+          <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+            <li><a href="/booking" class="text-muted text-decoration-none">Book A Shoot</a></li>
+            <li><a href="/booking-status" class="text-muted text-decoration-none">Track Booking</a></li>
+            <li><a href="/contact" class="text-muted text-decoration-none">Contact Us</a></li>
+            <li><a href="/terms" class="text-muted text-decoration-none">Terms of Service</a></li>
+            <li><a href="/privacy" class="text-muted text-decoration-none">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5 class="text-white fs-6 mb-3 text-uppercase tracking-wider">Photographer Portal</h5>
+          <p class="text-muted small">Access photographer CRM and CMS dashboard.</p>
+          <a href="/admin/login" class="btn btn-sm btn-outline-secondary text-white w-100">
+            <i class="bi bi-lock me-1"></i> Admin Login
+          </a>
+        </div>
+      </div>
+      <div class="border-top border-dark mt-5 pt-4 text-center text-muted small">
+        <p class="mb-0" id="cmsFooterCopyright">© 2026 SnapCentral Photography Studio. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offer Popup Modal -->
+  <div class="modal fade" id="offerModal" tabindex="-1" aria-labelledby="offerPopupTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content snap-modal">
+        <div class="modal-header snap-modal-header">
+          <h5 class="modal-title font-display text-warning" id="offerPopupTitle">Special Studio Campaign</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <img id="offerPopupImg" src="" alt="Offer" class="img-fluid rounded mb-3" style="display: none; max-height: 200px; width: 100%; object-fit: cover;">
+          <p id="offerPopupDesc" class="text-white mb-4"></p>
+          <a id="offerPopupCta" href="/booking" class="btn-snap-primary w-100">Claim Offer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Lens Action Widget -->
+  <a href="/booking" class="floating-lens-fab" aria-label="Book A Shoot">
+    <i class="bi bi-camera"></i>
+    <span class="fab-tooltip">Book A Shoot</span>
+  </a>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/cms.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Content CMS — SnapCentral</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-body">
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-brand">
+      <i class="bi bi-camera2 text-warning"></i> SNAP<span>CENTRAL</span>
+    </div>
+    <ul class="admin-nav">
+      <li class="admin-nav-item"><a href="/admin/dashboard" class="admin-nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li class="admin-nav-item"><a href="/admin/bookings" class="admin-nav-link"><i class="bi bi-calendar2-check"></i> Bookings</a></li>
+      <li class="admin-nav-item"><a href="/admin/calendar" class="admin-nav-link"><i class="bi bi-calendar3"></i> Shoot Calendar</a></li>
+      <li class="admin-nav-item"><a href="/admin/services" class="admin-nav-link"><i class="bi bi-grid"></i> Services</a></li>
+      <li class="admin-nav-item"><a href="/admin/portfolio" class="admin-nav-link"><i class="bi bi-images"></i> Portfolio & Media</a></li>
+      <li class="admin-nav-item"><a href="/admin/offers" class="admin-nav-link"><i class="bi bi-tag"></i> Offers & Campaigns</a></li>
+      <li class="admin-nav-item"><a href="/admin/content" class="admin-nav-link active"><i class="bi bi-file-earmark-richtext"></i> Website Content</a></li>
+      <li class="admin-nav-item"><a href="/admin/testimonials" class="admin-nav-link"><i class="bi bi-chat-quote"></i> Testimonials</a></li>
+      <li class="admin-nav-item"><a href="/admin/messages" class="admin-nav-link"><i class="bi bi-envelope"></i> Inquiries Inbox</a></li>
+      <li class="admin-nav-item"><a href="/admin/seo" class="admin-nav-link"><i class="bi bi-graph-up-arrow"></i> SEO & Meta</a></li>
+      <li class="admin-nav-item"><a href="/admin/settings" class="admin-nav-link"><i class="bi bi-gear"></i> Studio Settings</a></li>
+    </ul>
+    <div class="admin-sidebar-footer d-flex justify-content-between align-items-center">
+      <a href="/" target="_blank" class="text-muted small text-decoration-none"><i class="bi bi-box-arrow-up-right me-1"></i> Public Site</a>
+      <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none" onclick="handleAdminLogout()"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="admin-content-wrap">
+    <header class="admin-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-link text-white d-lg-none p-0 fs-4" onclick="document.getElementById('adminSidebar').classList.toggle('show')">
+          <i class="bi bi-list"></i>
+        </button>
+        <h1 class="admin-topbar-title">Website Content CMS</h1>
+      </div>
+      <div class="admin-topbar-actions">
+        <span class="badge bg-dark border border-warning text-warning">Direct MongoDB Persistence</span>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="row g-4">
+        <!-- 1. Hero Section CMS -->
+        <div class="col-lg-6">
+          <div class="admin-card h-100">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title"><i class="bi bi-image text-warning me-2"></i>Homepage Hero Section</h3>
+            </div>
+            <form id="heroCmsForm">
+              <div class="form-snap-group">
+                <label class="form-snap-label">Hero Main Title</label>
+                <input type="text" id="cmsHeroTitle" class="form-snap-control" required>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Hero Subtitle</label>
+                <textarea id="cmsHeroSubtitle" class="form-snap-control" rows="2" required></textarea>
+              </div>
+              <div class="row">
+                <div class="col-sm-7 form-snap-group">
+                  <label class="form-snap-label">Background Image URL</label>
+                  <input type="text" id="cmsHeroBgImage" class="form-snap-control" required>
+                </div>
+                <div class="col-sm-5 form-snap-group">
+                  <label class="form-snap-label">Upload Cover</label>
+                  <input type="file" id="heroBgImageFile" class="form-snap-control" accept="image/*">
+                </div>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Hero Background Video URL (Optional)</label>
+                <input type="text" id="cmsHeroVideoUrl" class="form-snap-control" placeholder="https://...">
+              </div>
+              <div class="row">
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Primary Button Text</label>
+                  <input type="text" id="cmsHeroPrimaryCta" class="form-snap-control">
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Primary Button URL</label>
+                  <input type="text" id="cmsHeroPrimaryCtaUrl" class="form-snap-control">
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Secondary Button Text</label>
+                  <input type="text" id="cmsHeroSecondaryCta" class="form-snap-control">
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Secondary Button URL</label>
+                  <input type="text" id="cmsHeroSecondaryCtaUrl" class="form-snap-control">
+                </div>
+              </div>
+              <button type="submit" class="btn-snap-primary py-2 px-4 fs-6 w-100">
+                <i class="bi bi-floppy"></i> Save Hero Section
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2. About Section CMS -->
+        <div class="col-lg-6">
+          <div class="admin-card h-100">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title"><i class="bi bi-person-lines-fill text-warning me-2"></i>About SnapCentral Section</h3>
+            </div>
+            <form id="aboutCmsForm">
+              <div class="row">
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Heading</label>
+                  <input type="text" id="cmsAboutHeading" class="form-snap-control" required>
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Subtitle</label>
+                  <input type="text" id="cmsAboutSubtitle" class="form-snap-control">
+                </div>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Lead Intro Paragraph</label>
+                <textarea id="cmsAboutIntro" class="form-snap-control" rows="2"></textarea>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Detailed Description</label>
+                <textarea id="cmsAboutDescription" class="form-snap-control" rows="3" required></textarea>
+              </div>
+              <div class="row">
+                <div class="col-sm-7 form-snap-group">
+                  <label class="form-snap-label">Photographer Photo URL</label>
+                  <input type="text" id="cmsAboutImage" class="form-snap-control">
+                </div>
+                <div class="col-sm-5 form-snap-group">
+                  <label class="form-snap-label">Upload Photo</label>
+                  <input type="file" id="aboutImageFile" class="form-snap-control" accept="image/*">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Button Text</label>
+                  <input type="text" id="cmsAboutCtaText" class="form-snap-control">
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">Button URL</label>
+                  <input type="text" id="cmsAboutCtaUrl" class="form-snap-control">
+                </div>
+              </div>
+              <button type="submit" class="btn-snap-primary py-2 px-4 fs-6 w-100">
+                <i class="bi bi-floppy"></i> Save About Section
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 3. Custom Quote Section CMS -->
+        <div class="col-lg-6">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title"><i class="bi bi-chat-square-quote text-warning me-2"></i>Custom Quote Banner</h3>
+            </div>
+            <form id="quoteCmsForm">
+              <div class="form-snap-group">
+                <label class="form-snap-label">Banner Heading</label>
+                <input type="text" id="cmsQuoteHeading" class="form-snap-control" required>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Description (Strictly NO pricing mention)</label>
+                <textarea id="cmsQuoteDescription" class="form-snap-control" rows="2" required></textarea>
+              </div>
+              <div class="row">
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">CTA Text</label>
+                  <input type="text" id="cmsQuoteCtaText" class="form-snap-control">
+                </div>
+                <div class="col-sm-6 form-snap-group">
+                  <label class="form-snap-label">CTA URL</label>
+                  <input type="text" id="cmsQuoteCtaUrl" class="form-snap-control">
+                </div>
+              </div>
+              <button type="submit" class="btn-snap-primary py-2 px-4 fs-6 w-100">
+                <i class="bi bi-floppy"></i> Save Custom Quote
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 4. Footer Section CMS -->
+        <div class="col-lg-6">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title"><i class="bi bi-layout-sidebar-inset-reverse text-warning me-2"></i>Footer Information</h3>
+            </div>
+            <form id="footerCmsForm">
+              <div class="form-snap-group">
+                <label class="form-snap-label">Footer Studio Bio</label>
+                <textarea id="cmsFooterBio" class="form-snap-control" rows="2"></textarea>
+              </div>
+              <div class="form-snap-group">
+                <label class="form-snap-label">Copyright Notice</label>
+                <input type="text" id="cmsFooterCopyright" class="form-snap-control">
+              </div>
+              <button type="submit" class="btn-snap-primary py-2 px-4 fs-6 w-100">
+                <i class="bi bi-floppy"></i> Save Footer Settings
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/admin-js/auth.js"></script>
+  <script src="/admin-js/notifications.js"></script>
+  <script src="/admin-js/content.js"></script>
+</body>
+</html>

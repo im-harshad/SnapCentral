@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book A Shoot — SnapCentral Photography Studio</title>
+  <meta name="description" content="Request a photography session with SnapCentral. Multi-day coverage, cinematic optics, and master retouching.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-snapcentral fixed-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-text cms-brand-text" href="/">
+        SNAP<span>CENTRAL</span>
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-warning"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/gallery">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-snap" href="/booking-status">Track Booking</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a href="/booking" class="btn-snap-primary py-2 px-3 text-nowrap">
+              <i class="bi bi-calendar-event"></i> Book A Shoot
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Booking Header -->
+  <header class="py-5 text-center" style="margin-top: 80px; background-color: #0D0D10; border-bottom: 1px solid #1F1F23;">
+    <div class="container py-4">
+      <span class="section-tag">Direct Studio Reservation</span>
+      <h1 class="section-title mb-3">Request A Photography Shoot</h1>
+      <p class="section-desc">Submit your shoot requirements and dates. Our team will review studio schedule availability and prepare your personalized proposal.</p>
+    </div>
+  </header>
+
+  <!-- Booking Form Section -->
+  <main class="py-5" style="background-color: #09090B;">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="booking-form-card p-4 p-md-5">
+
+            <form id="bookingRequestForm">
+              <!-- Service Selection -->
+              <div class="form-snap-group">
+                <label for="bookingService" class="form-snap-label">Photography Service <span class="text-warning">*</span></label>
+                <select id="bookingService" class="form-select form-snap-control" required>
+                  <option value="">Loading services...</option>
+                </select>
+              </div>
+
+              <!-- Shoot Duration & Multi-Day Selector -->
+              <div class="form-snap-group">
+                <label class="form-snap-label">Number of Continuous Shoot Days <span class="text-warning">*</span></label>
+                <div class="booking-day-selector">
+                  <button type="button" class="day-select-btn active" data-days="1">1 Day</button>
+                  <button type="button" class="day-select-btn" data-days="2">2 Days</button>
+                  <button type="button" class="day-select-btn" data-days="3">3 Days</button>
+                  <button type="button" class="day-select-btn" data-days="4">4 Days</button>
+                  <button type="button" class="day-select-btn" data-days="5">5 Days</button>
+                </div>
+                <input type="hidden" id="shootDaysInput" value="1">
+              </div>
+
+              <div class="row">
+                <!-- Start Date -->
+                <div class="col-md-6 form-snap-group">
+                  <label for="bookingStartDate" class="form-snap-label">Start Date <span class="text-warning">*</span></label>
+                  <input type="date" id="bookingStartDate" class="form-snap-control" required>
+                </div>
+
+                <!-- Daily Duration -->
+                <div class="col-md-6 form-snap-group">
+                  <label for="bookingDuration" class="form-snap-label">Daily Coverage Duration <span class="text-warning">*</span></label>
+                  <select id="bookingDuration" class="form-select form-snap-control" required>
+                    <option value="2 Hours">2 Hours (Mini Session / Portrait)</option>
+                    <option value="5 Hours">5 Hours (Half Day Coverage)</option>
+                    <option value="8 Hours" selected>8 Hours (Full Day Event)</option>
+                    <option value="Full Day">Full Day (Extended / Destination)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Calculated Continuous Range Display -->
+              <div class="p-3 mb-4 rounded bg-dark border border-secondary border-opacity-50">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-muted small text-uppercase">Scheduled Dates:</span>
+                  <span id="calculatedEndDateDisplay" class="text-warning fw-bold small">Please select start date</span>
+                </div>
+                <input type="hidden" id="bookingEndDate">
+              </div>
+
+              <!-- Client Information -->
+              <h5 class="font-display text-white fs-6 mt-4 mb-3 border-bottom border-secondary border-opacity-25 pb-2">Client Details</h5>
+
+              <div class="row">
+                <div class="col-md-6 form-snap-group">
+                  <label for="customerName" class="form-snap-label">Full Name <span class="text-warning">*</span></label>
+                  <input type="text" id="customerName" class="form-snap-control" placeholder="e.g. Eleanor Vance" required>
+                </div>
+                <div class="col-md-6 form-snap-group">
+                  <label for="customerEmail" class="form-snap-label">Email Address <span class="text-warning">*</span></label>
+                  <input type="email" id="customerEmail" class="form-snap-control" placeholder="e.g. eleanor@vance.com" required>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 form-snap-group">
+                  <label for="customerPhone" class="form-snap-label">Phone Number <span class="text-warning">*</span></label>
+                  <input type="tel" id="customerPhone" class="form-snap-control" placeholder="e.g. +1 555 019 2831" required>
+                </div>
+                <div class="col-md-6 form-snap-group">
+                  <label for="shootLocation" class="form-snap-label">Shoot Location / Venue <span class="text-warning">*</span></label>
+                  <input type="text" id="shootLocation" class="form-snap-control" placeholder="e.g. Brooklyn Botanical Garden, NY" required>
+                </div>
+              </div>
+
+              <div class="form-snap-group">
+                <label for="additionalRequirements" class="form-snap-label">Additional Deliverables / Drone / Video (Optional)</label>
+                <input type="text" id="additionalRequirements" class="form-snap-control" placeholder="e.g. 4K Drone footage, leather bound editorial album">
+              </div>
+
+              <div class="form-snap-group">
+                <label for="shootVisionMessage" class="form-snap-label">Creative Vision & Notes (Optional)</label>
+                <textarea id="shootVisionMessage" class="form-snap-control" rows="4" placeholder="Tell us about the vibe, dress code, schedule, or artistic reference..."></textarea>
+              </div>
+
+              <div class="mt-4">
+                <button type="submit" id="submitBookingBtn" class="btn-snap-primary w-100 py-3 fs-6">
+                  <i class="bi bi-calendar-check me-2"></i> Submit Booking Request
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Booking Success Modal -->
+  <div class="modal fade" id="bookingSuccessModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content snap-modal text-center p-4">
+        <div class="booking-success-aperture">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h3 class="font-display text-white fs-4 mb-2">Booking Request Received!</h3>
+        <p class="text-muted small mb-4">Your photography shoot request has been submitted to the studio. Please save your 10-digit Booking ID:</p>
+        
+        <div class="p-3 bg-dark rounded border border-warning mb-4">
+          <div class="text-muted small text-uppercase">Unique Tracking ID</div>
+          <div class="font-display fs-2 text-warning fw-bold booking-id-val" id="successBookingId">0000000000</div>
+        </div>
+
+        <div class="text-start bg-secondary bg-opacity-10 p-3 rounded mb-4 small text-muted">
+          <div class="d-flex justify-content-between mb-1">
+            <span>Service:</span>
+            <span class="text-white fw-bold" id="successServiceName"></span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span>Requested Dates:</span>
+            <span class="text-white fw-bold" id="successDates"></span>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-2">
+          <a id="trackBookingLink" href="/booking-status" class="btn-snap-primary">
+            <i class="bi bi-search"></i> Track Request Status
+          </a>
+          <button type="button" class="btn-snap-outline" data-bs-dismiss="modal">
+            Return To Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-secondary border-opacity-25" style="background-color: #0A0A0C;">
+    <div class="container text-center text-muted small">
+      <p class="mb-2">© 2026 SnapCentral Photography Studio. All Rights Reserved.</p>
+      <div class="d-flex justify-content-center gap-3 fs-5 text-warning cms-social-links" id="cmsFooterSocialLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/cms.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>
