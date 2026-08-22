@@ -8,28 +8,28 @@ let transporter: nodemailer.Transporter | null = null;
 const getTransporter = () => {
   if (transporter) return transporter;
 
-  const user = process.env.GMAIL_USER ? process.env.GMAIL_USER.trim() : '';
-  const pass = process.env.GMAIL_APP_PASSWORD ? process.env.GMAIL_APP_PASSWORD.trim() : '';
+  const user = (process.env.GMAIL_USER || '').trim();
+  const rawPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const pass = rawPass.replace(/\s+/g, '');
 
   if (user && pass) {
     console.log(`[Email Transporter] Initializing Gmail SMTP Transporter for ${user}`);
     transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true,
+      service: 'gmail',
       auth: { user, pass },
       tls: {
         rejectUnauthorized: false,
       },
     });
   } else {
-    console.warn('[Email Transporter Warning] GMAIL_USER or GMAIL_APP_PASSWORD not set. Using stream transport.');
+    console.error('[Email Transporter Error] Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variables. Please add them in your Render Dashboard Environment settings.');
     transporter = nodemailer.createTransport({
       streamTransport: true,
       newline: 'unix',
       buffer: true,
     });
   }
+
   return transporter;
 };
 
