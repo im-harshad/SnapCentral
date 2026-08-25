@@ -105,6 +105,88 @@ const dispatchEmail = async (mailOptions: nodemailer.SendMailOptions): Promise<b
   }
 };
 
+export const verifyAndTestEmailSystem = async (): Promise<{ success: boolean; message: string; details?: string }> => {
+  const user = (process.env.GMAIL_USER || '').trim();
+  const rawPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const pass = rawPass.replace(/\s+/g, '');
+
+  if (!user) {
+    return {
+      success: false,
+      message: 'GMAIL_USER environment variable is missing on Render.',
+      details: 'Go to Render Dashboard -> snapcentral Web Service -> Environment tab -> Add GMAIL_USER=your_email@gmail.com',
+    };
+  }
+
+  if (!pass) {
+    return {
+      success: false,
+      message: 'GMAIL_APP_PASSWORD environment variable is missing on Render.',
+      details: 'Go to Render Dashboard -> snapcentral Web Service -> Environment tab -> Add GMAIL_APP_PASSWORD=your_16_char_app_password',
+    };
+  }
+
+  // Test Port 465 SSL first
+  try {
+    const transporter465 = createGmailTransporter(465, true);
+    await transporter465.verify();
+    
+    await transporter465.sendMail({
+      from: `"SnapCentral Studio" <${user}>`,
+      to: user,
+      subject: 'SnapCentral — Gmail SMTP Connection Test',
+      html: `
+        <div style="font-family: Arial, sans-serif; padding: 20px; background: #09090B; color: #FFFFFF; border-radius: 8px;">
+          <h2 style="color: #FCA311; margin-top: 0;">SnapCentral Gmail SMTP Connected!</h2>
+          <p>Your production email system on Render is 100% operational and verified.</p>
+          <p><strong>Authenticated User:</strong> ${user}</p>
+          <p><strong>Port:</strong> 465 (SSL)</p>
+          <p><strong>Server Time:</strong> ${new Date().toISOString()}</p>
+        </div>
+      `,
+    });
+
+    return {
+      success: true,
+      message: `Gmail SMTP Verified! Test email successfully delivered to ${user} via Port 465 (SSL).`,
+    };
+  } catch (err465: any) {
+    console.warn(`[Test Email Warning] Port 465 verification failed (${err465.message}). Retrying via Port 587 STARTTLS...`);
+  }
+
+  // Test Port 587 STARTTLS second
+  try {
+    const transporter587 = createGmailTransporter(587, false);
+    await transporter587.verify();
+
+    await transporter587.sendMail({
+      from: `"SnapCentral Studio" <${user}>`,
+      to: user,
+      subject: 'SnapCentral — Gmail SMTP Connection Test',
+      html: `
+        <div style="font-family: Arial, sans-serif; padding: 20px; background: #09090B; color: #FFFFFF; border-radius: 8px;">
+          <h2 style="color: #FCA311; margin-top: 0;">SnapCentral Gmail SMTP Connected!</h2>
+          <p>Your production email system on Render is 100% operational and verified.</p>
+          <p><strong>Authenticated User:</strong> ${user}</p>
+          <p><strong>Port:</strong> 587 (STARTTLS)</p>
+          <p><strong>Server Time:</strong> ${new Date().toISOString()}</p>
+        </div>
+      `,
+    });
+
+    return {
+      success: true,
+      message: `Gmail SMTP Verified! Test email successfully delivered to ${user} via Port 587 (STARTTLS).`,
+    };
+  } catch (err587: any) {
+    return {
+      success: false,
+      message: `Gmail SMTP Connection/Auth Failed: ${err587.message || 'Unable to connect to smtp.gmail.com'}`,
+      details: `Code: ${err587.code || 'N/A'} | Command: ${err587.command || 'N/A'} | Response: ${err587.response || err587.stack || String(err587)}`,
+    };
+  }
+};
+
 export const sendBookingConfirmationEmail = async (data: BookingEmailData): Promise<boolean> => {
   try {
     const clientUrl = getClientUrl();

@@ -290,3 +290,37 @@ function setupSettingsForms() {
 window.addSocialProfileRow = addSocialProfileRow;
 window.updateRowIconPreview = updateRowIconPreview;
 window.removeSocialRow = removeSocialRow;
+
+window.testEmailSystem = async function(e) {
+  if (e) e.preventDefault();
+  const btn = document.getElementById('testEmailBtn');
+  const resultDiv = document.getElementById('testEmailResult');
+  if (!btn || !resultDiv) return;
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Testing Connection...';
+  resultDiv.style.display = 'block';
+  resultDiv.className = 'alert alert-info p-3 small mb-0';
+  resultDiv.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Verifying Gmail SMTP connection...';
+
+  try {
+    const res = await API.post('/api/admin/test-email', {});
+    if (res && res.success) {
+      resultDiv.className = 'alert alert-success p-3 small mb-0 fw-semibold';
+      resultDiv.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i> ${res.message}`;
+    } else {
+      resultDiv.className = 'alert alert-danger p-3 small mb-0';
+      resultDiv.innerHTML = `
+        <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-2"></i> SMTP Test Failed:</div>
+        <div>${res.message || 'Connection failed'}</div>
+        ${res.details ? `<div class="mt-2 font-monospace text-break bg-black p-2 rounded" style="font-size: 11px;">${res.details}</div>` : ''}
+      `;
+    }
+  } catch (err) {
+    resultDiv.className = 'alert alert-danger p-3 small mb-0';
+    resultDiv.innerHTML = `<i class="bi bi-x-circle-fill me-2"></i> Error: ${err.message || 'Server request failed'}`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-send-check me-2"></i> Test Gmail SMTP Connection & Send Email';
+  }
+};

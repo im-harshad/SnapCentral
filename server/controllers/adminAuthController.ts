@@ -176,3 +176,17 @@ export const updateAdminPassword = async (req: Request, res: Response) => {
     return res.status(500).json({ success: false, message: 'Failed to update profile.' });
   }
 };
+
+export const testEmailSystem = async (req: Request, res: Response) => {
+  try {
+    const { verifyAndTestEmailSystem } = await import('../services/emailService.js');
+    const result = await verifyAndTestEmailSystem();
+    if (result.success) {
+      return res.json({ success: true, message: result.message });
+    } else {
+      return res.status(400).json({ success: false, message: result.message, details: result.details });
+    }
+  } catch (err: any) {
+    return res.status(500).json({ success: false, message: 'Test execution failed.', details: err.message });
+  }
+};

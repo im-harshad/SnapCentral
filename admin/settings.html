@@ -165,6 +165,17 @@
               </div>
             </form>
           </div>
+
+          <div class="admin-card mt-4">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title"><i class="bi bi-envelope-at text-warning me-2"></i> Gmail SMTP System Test</h2>
+            </div>
+            <p class="text-muted small">Verify live Gmail SMTP connection and test sending email directly from Render production environment.</p>
+            <button type="button" id="testEmailBtn" class="btn btn-sm btn-outline-warning w-100 py-2 fw-bold" onclick="window.testEmailSystem(event)">
+              <i class="bi bi-send-check me-2"></i> Test Gmail SMTP Connection & Send Email
+            </button>
+            <div id="testEmailResult" class="mt-3" style="display: none;"></div>
+          </div>
         </div>
       </div>
     </main>

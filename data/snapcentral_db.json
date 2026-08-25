@@ -9,10 +9,31 @@
       "role": "admin",
       "createdAt": "2026-08-21T13:31:09.021Z",
       "updatedAt": "2026-08-22T07:24:38.220Z",
-      "lastLogin": "2026-08-22T07:09:53.293Z"
+      "lastLogin": "2026-08-25T11:05:28.565Z"
     }
   ],
   "bookings": [
+    {
+      "id": "book_1787655811427",
+      "_id": "book_1787655811427",
+      "bookingId": "2876903900",
+      "service": "Exclusive Galas & Private Events",
+      "shootDays": 1,
+      "startDate": "2026-09-16",
+      "endDate": "2026-09-16",
+      "dailyDuration": "8 Hours",
+      "customerName": "Harshad Gupta",
+      "customerEmail": "harshadgupta66@gmail.com",
+      "customerPhone": "1234567890",
+      "location": "Pune",
+      "message": "",
+      "additionalRequirements": "",
+      "status": "Approved",
+      "rejectReason": "",
+      "rejectionNote": "",
+      "createdAt": "2026-08-25T11:03:31.427Z",
+      "updatedAt": "2026-08-25T11:05:43.201Z"
+    },
     {
       "id": "book_1787384039139",
       "_id": "book_1787384039139",
@@ -120,6 +141,27 @@
     }
   ],
   "bookingActivities": [
+    {
+      "id": "act_1787655943201",
+      "_id": "act_1787655943201",
+      "bookingId": "2876903900",
+      "action": "Booking Approved",
+      "oldStatus": "Pending",
+      "newStatus": "Approved",
+      "reason": "Approved by studio lead",
+      "performedBy": "Harsh Girkar",
+      "timestamp": "2026-08-25T11:05:43.201Z"
+    },
+    {
+      "id": "act_1787655811427",
+      "_id": "act_1787655811427",
+      "bookingId": "2876903900",
+      "action": "Booking Created",
+      "newStatus": "Pending",
+      "reason": "Customer submitted initial booking request",
+      "performedBy": "Harshad Gupta",
+      "timestamp": "2026-08-25T11:03:31.427Z"
+    },
     {
       "id": "act_1787384101291",
       "_id": "act_1787384101291",
@@ -917,5 +959,16 @@
     "ogImage": "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80",
     "canonicalUrl": "https://snapcentral.com",
     "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://snapcentral.com/sitemap.xml"
-  }
+  },
+  "notifications": [
+    {
+      "id": "notif_book_2876903900",
+      "title": "New Booking Request",
+      "message": "Harshad Gupta requested Exclusive Galas & Private Events (2026-09-16)",
+      "type": "booking",
+      "link": "/admin/bookings",
+      "isRead": false,
+      "createdAt": "2026-08-25T11:03:31.427Z"
+    }
+  ]
 }

@@ -4,6 +4,7 @@ import {
   adminLogout,
   getAdminProfile,
   updateAdminPassword,
+  testEmailSystem,
 } from '../controllers/adminAuthController.js';
 import {
   getBookings,
@@ -138,5 +139,12 @@ router.patch('/settings', requireAdmin, updateAdminSettings);
 // SEO
 router.get('/seo', requireAdmin, getAdminSeo);
 router.patch('/seo', requireAdmin, updateAdminSeo);
+
+// AUTH & SECURITY
+router.post('/auth/login', authLimiter, adminLogin);
+router.post('/auth/logout', adminLogout);
+router.get('/auth/me', requireAdmin, getAdminProfile);
+router.put('/auth/profile', requireAdmin, updateAdminPassword);
+router.post('/test-email', requireAdmin, testEmailSystem);
 
 export default router;
