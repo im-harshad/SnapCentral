@@ -22,7 +22,7 @@ const getTransporter = () => {
       },
     });
   } else {
-    console.error('[Email Transporter Error] Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variables. Please add them in your Render Dashboard Environment settings.');
+    console.warn('[Email Transporter Warning] GMAIL_USER or GMAIL_APP_PASSWORD environment variables not found. Email will log via streamTransport.');
     transporter = nodemailer.createTransport({
       streamTransport: true,
       newline: 'unix',
@@ -31,6 +31,11 @@ const getTransporter = () => {
   }
 
   return transporter;
+};
+
+const getSenderAddress = () => {
+  const user = (process.env.GMAIL_USER || 'no-reply@snapcentral.com').trim();
+  return `"SnapCentral Studio" <${user}>`;
 };
 
 interface BookingEmailData {
@@ -135,7 +140,7 @@ export const sendBookingConfirmationEmail = async (data: BookingEmailData): Prom
     `;
 
     const mailOptions = {
-      from: `"SnapCentral Studio" <${process.env.GMAIL_USER || 'no-reply@snapcentral.com'}>`,
+      from: getSenderAddress(),
       to: data.customerEmail,
       subject: `SnapCentral — Booking Request Received [ID: ${data.bookingId}]`,
       html,
@@ -233,7 +238,7 @@ export const sendBookingApprovalEmail = async (data: BookingEmailData): Promise<
     `;
 
     const mailOptions = {
-      from: `"SnapCentral Studio" <${process.env.GMAIL_USER || 'no-reply@snapcentral.com'}>`,
+      from: getSenderAddress(),
       to: data.customerEmail,
       subject: `SnapCentral — Your Booking Request Has Been Approved [ID: ${data.bookingId}]`,
       html,
@@ -312,7 +317,7 @@ export const sendBookingRejectionEmail = async (data: BookingEmailData): Promise
     `;
 
     const mailOptions = {
-      from: `"SnapCentral Studio" <${process.env.GMAIL_USER || 'no-reply@snapcentral.com'}>`,
+      from: getSenderAddress(),
       to: data.customerEmail,
       subject: `SnapCentral — Update on Your Booking Request [ID: ${data.bookingId}]`,
       html,
@@ -412,7 +417,7 @@ export const sendBookingCancellationEmail = async (data: BookingEmailData): Prom
     `;
 
     const mailOptions = {
-      from: `"SnapCentral Studio" <${process.env.GMAIL_USER || 'no-reply@snapcentral.com'}>`,
+      from: getSenderAddress(),
       to: data.customerEmail,
       subject: `SnapCentral — Booking Request Cancelled [ID: ${data.bookingId}]`,
       html,
@@ -554,7 +559,7 @@ export const sendAdminNewBookingNotificationEmail = async (data: AdminBookingNot
     `;
 
     const mailOptions = {
-      from: `"SnapCentral CRM" <${process.env.GMAIL_USER || 'no-reply@snapcentral.com'}>`,
+      from: getSenderAddress(),
       to: adminEmail,
       subject: `[ACTION REQUIRED] New Booking Request: ${data.customerName} - ${data.service} [ID: ${data.bookingId}]`,
       html,
