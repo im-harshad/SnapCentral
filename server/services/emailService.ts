@@ -2,42 +2,6 @@ import nodemailer from 'nodemailer';
 import { formatDisplayDate } from '../utils/formatters.js';
 import { getClientUrl } from '../config/urls.js';
 
-let transporter: nodemailer.Transporter | null = null;
-
-
-const getTransporter = () => {
-  if (transporter) return transporter;
-
-  const user = (process.env.GMAIL_USER || '').trim();
-  const rawPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
-  const pass = rawPass.replace(/\s+/g, '');
-
-  if (user && pass) {
-    console.log(`[Email Transporter] Initializing Gmail SMTP Transporter for ${user}`);
-    transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: { user, pass },
-      tls: {
-        rejectUnauthorized: false,
-      },
-    });
-  } else {
-    console.warn('[Email Transporter Warning] GMAIL_USER or GMAIL_APP_PASSWORD environment variables not found. Email will log via streamTransport.');
-    transporter = nodemailer.createTransport({
-      streamTransport: true,
-      newline: 'unix',
-      buffer: true,
-    });
-  }
-
-  return transporter;
-};
-
-const getSenderAddress = () => {
-  const user = (process.env.GMAIL_USER || 'no-reply@snapcentral.com').trim();
-  return `"SnapCentral Studio" <${user}>`;
-};
-
 interface BookingEmailData {
   customerName: string;
   customerEmail: string;
@@ -53,6 +17,93 @@ interface BookingEmailData {
   rejectReason?: string;
   rejectionNote?: string;
 }
+
+export interface AdminBookingNotificationData {
+  bookingId: string;
+  service: string;
+  shootDays: number;
+  startDate: string;
+  endDate: string;
+  dailyDuration: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  location: string;
+  message?: string;
+  additionalRequirements?: string;
+  status: string;
+}
+
+/**
+ * Creates a Nodemailer Transporter targeting Gmail SMTP on a specified port.
+ */
+const createGmailTransporter = (port: number, secure: boolean) => {
+  const user = (process.env.GMAIL_USER || '').trim();
+  const rawPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const pass = rawPass.replace(/\s+/g, '');
+
+  return nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port,
+    secure,
+    auth: { user, pass },
+    tls: {
+      rejectUnauthorized: false,
+    },
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 20000,
+  });
+};
+
+/**
+ * Core robust email dispatcher with dual-port fallback (465 SSL -> 587 STARTTLS)
+ * and automatic sender address enforcement matching authenticated user.
+ */
+const dispatchEmail = async (mailOptions: nodemailer.SendMailOptions): Promise<boolean> => {
+  const user = (process.env.GMAIL_USER || '').trim();
+  const rawPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const pass = rawPass.replace(/\s+/g, '');
+
+  if (!user || !pass) {
+    console.warn('[Email System Warning] Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variables. Email logged via streamTransport.');
+    const mockTransporter = nodemailer.createTransport({
+      streamTransport: true,
+      newline: 'unix',
+      buffer: true,
+    });
+    const info = await mockTransporter.sendMail(mailOptions);
+    console.log('[Email System Stream Output]:', info.message?.toString());
+    return true;
+  }
+
+  const fromHeader = `"SnapCentral Studio" <${user}>`;
+  const finalMailOptions = {
+    ...mailOptions,
+    from: fromHeader,
+  };
+
+  // Attempt 1: Port 465 (SSL)
+  try {
+    const transporter465 = createGmailTransporter(465, true);
+    await transporter465.sendMail(finalMailOptions);
+    console.log(`[Email System Success] Delivered email to ${finalMailOptions.to} (Port 465 SSL)`);
+    return true;
+  } catch (err465: any) {
+    console.warn(`[Email System Warning] Port 465 SSL attempt failed (${err465.message}). Retrying via Port 587 STARTTLS...`);
+  }
+
+  // Attempt 2: Port 587 (STARTTLS)
+  try {
+    const transporter587 = createGmailTransporter(587, false);
+    await transporter587.sendMail(finalMailOptions);
+    console.log(`[Email System Success] Delivered email to ${finalMailOptions.to} (Port 587 STARTTLS)`);
+    return true;
+  } catch (err587: any) {
+    console.error(`[Email System Error] Failed to deliver email to ${finalMailOptions.to}:`, err587.message);
+    return false;
+  }
+};
 
 export const sendBookingConfirmationEmail = async (data: BookingEmailData): Promise<boolean> => {
   try {
@@ -92,12 +143,12 @@ export const sendBookingConfirmationEmail = async (data: BookingEmailData): Prom
           <p style="margin: 5px 0 0 0; font-size: 13px; letter-spacing: 1px; color: #B8BDC9;">LUXURY CINEMATIC PHOTOGRAPHY</p>
         </div>
         <div class="content">
-          <h2 style="color: #FFFFFF; margin-top: 0;">Booking Request Received</h2>
+          <h2 style="color: #FFFFFF; margin-top: 0;">We Received Your Booking Request!</h2>
           <p>Dear ${data.customerName},</p>
-          <p>Thank you for submitting your photography session request with SnapCentral. We have received your requirements and our studio team is currently reviewing availability.</p>
+          <p>Thank you for choosing SnapCentral. We have received your photography session request and our team is currently reviewing your schedule details.</p>
           
           <div class="booking-id-box">
-            <div class="booking-id-label">Your Unique 10-Digit Booking ID</div>
+            <div class="booking-id-label">Your 10-Digit Booking ID</div>
             <div class="booking-id-val">${data.bookingId}</div>
           </div>
 
@@ -139,20 +190,13 @@ export const sendBookingConfirmationEmail = async (data: BookingEmailData): Prom
     </html>
     `;
 
-    const mailOptions = {
-      from: getSenderAddress(),
+    return await dispatchEmail({
       to: data.customerEmail,
       subject: `SnapCentral — Booking Request Received [ID: ${data.bookingId}]`,
       html,
-    };
-
-    const mailer = getTransporter();
-    await mailer.sendMail(mailOptions);
-    console.log(`[Email] Confirmation email sent to ${data.customerEmail} for booking ${data.bookingId}`);
-    return true;
+    });
   } catch (err: any) {
     console.error(`[Email Error] Failed to send confirmation email for booking ${data.bookingId}:`, err.message);
-    // As per Requirement 34 & 73: If email fails, do NOT delete booking
     return false;
   }
 };
@@ -237,17 +281,11 @@ export const sendBookingApprovalEmail = async (data: BookingEmailData): Promise<
     </html>
     `;
 
-    const mailOptions = {
-      from: getSenderAddress(),
+    return await dispatchEmail({
       to: data.customerEmail,
       subject: `SnapCentral — Your Booking Request Has Been Approved [ID: ${data.bookingId}]`,
       html,
-    };
-
-    const mailer = getTransporter();
-    await mailer.sendMail(mailOptions);
-    console.log(`[Email] Approval email sent to ${data.customerEmail} for booking ${data.bookingId}`);
-    return true;
+    });
   } catch (err: any) {
     console.error(`[Email Error] Failed to send approval email for booking ${data.bookingId}:`, err.message);
     return false;
@@ -316,17 +354,11 @@ export const sendBookingRejectionEmail = async (data: BookingEmailData): Promise
     </html>
     `;
 
-    const mailOptions = {
-      from: getSenderAddress(),
+    return await dispatchEmail({
       to: data.customerEmail,
       subject: `SnapCentral — Update on Your Booking Request [ID: ${data.bookingId}]`,
       html,
-    };
-
-    const mailer = getTransporter();
-    await mailer.sendMail(mailOptions);
-    console.log(`[Email] Rejection email sent to ${data.customerEmail} for booking ${data.bookingId}`);
-    return true;
+    });
   } catch (err: any) {
     console.error(`[Email Error] Failed to send rejection email for booking ${data.bookingId}:`, err.message);
     return false;
@@ -416,38 +448,16 @@ export const sendBookingCancellationEmail = async (data: BookingEmailData): Prom
     </html>
     `;
 
-    const mailOptions = {
-      from: getSenderAddress(),
+    return await dispatchEmail({
       to: data.customerEmail,
       subject: `SnapCentral — Booking Request Cancelled [ID: ${data.bookingId}]`,
       html,
-    };
-
-    const mailer = getTransporter();
-    await mailer.sendMail(mailOptions);
-    console.log(`[Email] Cancellation email sent to ${data.customerEmail} for booking ${data.bookingId}`);
-    return true;
+    });
   } catch (err: any) {
     console.error(`[Email Error] Failed to send cancellation email for booking ${data.bookingId}:`, err.message);
     return false;
   }
 };
-
-export interface AdminBookingNotificationData {
-  bookingId: string;
-  service: string;
-  shootDays: number;
-  startDate: string;
-  endDate: string;
-  dailyDuration: string;
-  customerName: string;
-  customerEmail: string;
-  customerPhone: string;
-  location: string;
-  message?: string;
-  additionalRequirements?: string;
-  status: string;
-}
 
 export const sendAdminNewBookingNotificationEmail = async (data: AdminBookingNotificationData): Promise<boolean> => {
   try {
@@ -558,17 +568,11 @@ export const sendAdminNewBookingNotificationEmail = async (data: AdminBookingNot
     </html>
     `;
 
-    const mailOptions = {
-      from: getSenderAddress(),
+    return await dispatchEmail({
       to: adminEmail,
       subject: `[ACTION REQUIRED] New Booking Request: ${data.customerName} - ${data.service} [ID: ${data.bookingId}]`,
       html,
-    };
-
-    const mailer = getTransporter();
-    await mailer.sendMail(mailOptions);
-    console.log(`[Admin Email Notification] Sent admin notification email for booking ${data.bookingId} to ${adminEmail}`);
-    return true;
+    });
   } catch (err: any) {
     console.error(`[Admin Email Error] Failed to send admin email for booking ${data.bookingId}:`, err.message);
     return false;
