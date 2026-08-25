@@ -203,10 +203,46 @@ export const verifyAndTestEmailSystem = async (): Promise<{ success: boolean; me
   const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
 
   if (resendApiKey) {
-    return {
-      success: true,
-      message: 'Resend HTTPS API Key configured (Port 443 — 100% bypasses Render firewall).',
-    };
+    try {
+      const testRecipient = user && user.includes('@') ? user : 'admin@snapcentral.com';
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || `SnapCentral Studio <onboarding@resend.dev>`,
+          to: [testRecipient],
+          subject: 'SnapCentral — Resend HTTPS API Connection Test',
+          html: `
+            <div style="font-family: Arial, sans-serif; padding: 20px; background: #09090B; color: #FFFFFF; border-radius: 8px;">
+              <h2 style="color: #FCA311; margin-top: 0;">SnapCentral Resend HTTPS API Verified!</h2>
+              <p>Your production Resend HTTPS Email API is 100% active and unblocked on Render (Port 443).</p>
+              <p><strong>Recipient:</strong> ${testRecipient}</p>
+              <p><strong>Server Time:</strong> ${new Date().toISOString()}</p>
+            </div>
+          `,
+        }),
+      });
+
+      if (response.ok) {
+        return {
+          success: true,
+          message: `Resend HTTPS API Verified! Test email successfully sent to ${testRecipient} over Port 443.`,
+        };
+      }
+      const errText = await response.text();
+      return {
+        success: false,
+        message: `Resend API Error (${response.status}): ${errText}`,
+      };
+    } catch (e: any) {
+      return {
+        success: false,
+        message: `Resend API Exception: ${e.message}`,
+      };
+    }
   }
 
   if (brevoApiKey) {
